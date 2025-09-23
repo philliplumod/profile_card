@@ -18,6 +18,7 @@ void main() {
         colorSchemeSeed: const Color.fromRGBO(86, 80, 14, 171),
 
         // Default text theme using Google Fonts
+        // first you must install the packge of the google fonts you can check in the https://pub.dev/
         textTheme: GoogleFonts.playfairDisplayTextTheme(),
       ),
       // Dark theme configuration
