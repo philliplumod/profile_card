@@ -12,30 +12,30 @@ class CustomCard extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.all(isLargeScreen ? 24.0 : 12.0),
         child: isLargeScreen
-            ? _buildHorizontalLayout()
-            : _buildVerticalLayout(),
+            ? _buildHorizontalLayout(context)
+            : _buildVerticalLayout(context),
       ),
     );
   }
 
-  Widget _buildHorizontalLayout() {
+  Widget _buildHorizontalLayout(BuildContext context) {
     return Row(
       children: [
         _buildProfilePicture(true),
         const SizedBox(width: 24),
-        Expanded(child: _buildTextContent(true)),
+        Expanded(child: _buildTextContent(context, true)),
       ],
     );
   }
 
-  Widget _buildVerticalLayout() {
+  Widget _buildVerticalLayout(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _buildProfilePicture(false),
         const SizedBox(height: 20),
-        _buildTextContent(false),
+        _buildTextContent(context, true),
       ],
     );
   }
@@ -57,7 +57,7 @@ class CustomCard extends StatelessWidget {
     );
   }
 
-  Widget _buildTextContent(bool isLarge) {
+  Widget _buildTextContent(BuildContext context, bool isLarge) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: isLarge
@@ -66,29 +66,24 @@ class CustomCard extends StatelessWidget {
       children: [
         Text(
           'John Doe',
-          style: TextStyle(
-            fontSize: isLarge ? 24 : 20,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).textTheme.titleLarge!,
           textAlign: isLarge ? TextAlign.left : TextAlign.center,
         ),
         SizedBox(height: isLarge ? 12 : 8),
+        // if you want to change the color or any other properties of your Text widget, you can use the copyWith() method. Here’s an example of how to do it
         Text(
           'Section A | 3rd Year',
-          style: TextStyle(
-            fontSize: isLarge ? 18 : 16,
-            fontWeight: FontWeight.w600,
-            color: Colors.blue[700],
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+            color: Colors.red,
+            fontWeight: FontWeight.bold,
           ),
           textAlign: isLarge ? TextAlign.left : TextAlign.center,
         ),
         SizedBox(height: isLarge ? 8 : 6),
         Text(
           'Computer Science Student passionate about mobile development and creating innovative solutions.',
-          style: TextStyle(
-            fontSize: isLarge ? 14 : 12,
-            color: Colors.grey[600],
-          ),
+
+          style: Theme.of(context).textTheme.bodyMedium!,
           textAlign: isLarge ? TextAlign.left : TextAlign.center,
         ),
       ],
